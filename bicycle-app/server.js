@@ -25,6 +25,13 @@ app.get("/", (req, res) => {
   res.json({ message: "Welcome to bicycle rental application." });
 });
 
+require("./app/routes/client.routes")(app, "/api/clients");
+require("./app/routes/station.routes")(app, "/api/stations");
+require("./app/routes/bicycle.routes")(app, "/api/bicycles");
+require("./app/routes/tariff-version.routes")(app, "/api/tariff-versions");
+require("./app/routes/rental.routes")(app, "/api/rentals");
+require("./app/routes/rental-bicycle.routes")(app, "/api/rental-bicycles");
+
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}.`);
