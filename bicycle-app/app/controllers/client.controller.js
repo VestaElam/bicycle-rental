@@ -19,3 +19,27 @@ exports.delete = (req, res) => {
 exports.deleteAll = (req, res) => {
   Client.destroy({ where: {}, truncate: false }).then(count => res.send({ message: `Удалено клиентов: ${count}.` })).catch(err => res.status(500).send({ message: err.message }));
 };
+
+const { QueryTypes } = require("sequelize");
+
+// Получить список велосипедов, которые брал напрокат клиент
+exports.getBicyclesByClient = (req, res) => {
+  const id = req.params.id;
+
+  db.sequelize.query(
+    `SELECT DISTINCT b.*
+     FROM bicycle b
+     JOIN rental_bicycle rb ON b.bicycle_id = rb.bicycle_id
+     JOIN rental r ON rb.rental_id = r.rental_id
+     WHERE r.client_id = :id
+     ORDER BY b.bicycle_id`,
+    {
+      model: db.bicycle,
+      mapToModel: true,
+      replacements: { id: id },
+      type: QueryTypes.SELECT
+    }
+  )
+    .then(result => res.send(result))
+    .catch(err => res.status(500).send({ message: err.message }));
+};
