@@ -40,7 +40,7 @@
 
 ## 🛠 Технологии
 
-- **Язык:** Python (FastAPI)
+- **Язык:** JavaScript, Dockerfile
 - **База данных:** PostgreSQL
 - **Контейнеризация:** Docker, Docker Compose
 - **Документация API:** Swagger / OpenAPI
