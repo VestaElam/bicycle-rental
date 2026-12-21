@@ -1,6 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const swaggerUi = require("swagger-ui-express");
+const swaggerJsdoc = require("swagger-jsdoc");
 const app = express();
 
 var corsOptions = {
@@ -24,6 +26,22 @@ db.sequelize.sync()
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to bicycle rental application." });
 });
+
+const swaggerOptions = {
+  definition: {
+    openapi: "3.0.0",
+    info: {
+      title: "Bicycle Rental API",
+      version: "1.0.0",
+      description: "API документация для проекта «Прокат велосипедов»"
+    },
+    servers: [{ url: "http://localhost:6868" }]
+  },
+  apis: ["./app/swagger.routes.js"]
+};
+
+const swaggerDocs = swaggerJsdoc(swaggerOptions);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 require("./app/routes/client.routes")(app, "/api/clients");
 require("./app/routes/station.routes")(app, "/api/stations");
